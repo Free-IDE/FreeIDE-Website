@@ -21,6 +21,8 @@ jobs:
       - name: Offline build verification
         run: npm run build -- fixtures/release-v0.1.0.json .cache/offline-site
       - name: Fetch and validate public stable release metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm run fetch-release -- .cache/release.json
       - name: Build from current stable release
         run: npm run build -- .cache/release.json dist

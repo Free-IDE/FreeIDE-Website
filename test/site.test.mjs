@@ -116,6 +116,16 @@ test('fetch requests public stable endpoint anonymously, with timeout and redire
   assert.equal(calls,1); assert.equal(data,raw);
 });
 
+test('CI credential is sent only to the fixed API endpoint and redirects remain disabled', async () => {
+  await fetchRelease(async (url, options) => {
+    assert.equal(url, API);
+    assert.equal(options.headers.Authorization, 'Bearer test-only-token');
+    assert.equal(options.redirect, 'error');
+    return response(raw);
+  }, 'test-only-token');
+  await assert.rejects(fetchRelease(async () => response(raw), 'bad\ncredential'), /Invalid API credential/);
+});
+
 test('fetch rejects malformed metadata, oversized responses, non-JSON and HTTP failures without fallback', async () => {
   for (const result of [response('{'), response(raw.replace('"prerelease": false','"prerelease": true')),response(raw,{status:403}),response(raw,{headers:{'content-type':'text/html'}}),response(raw,{headers:{'content-type':'application/json','content-length':String(MAX_BYTES+1)}}),response(' '.repeat(MAX_BYTES+1)),response(new Uint8Array([255,254]))]) {
     await assert.rejects(fetchRelease(async () => result));

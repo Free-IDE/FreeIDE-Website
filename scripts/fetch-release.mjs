@@ -3,10 +3,13 @@ import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { API, MAX_BYTES, parseRelease } from './release.mjs';
 
-export async function fetchRelease(fetchImpl = fetch) {
-  // Never attach a token: the public source repository only needs anonymous read access.
+export async function fetchRelease(fetchImpl = fetch, token = '') {
+  // Optional CI token goes only to the fixed API endpoint; redirects stay disabled.
+  if (typeof token !== 'string' || /[\r\n]/u.test(token)) throw new Error('Invalid API credential');
+  const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'FreeIDE-Website' };
+  if (token) headers.Authorization = `Bearer ${token}`;
   const response = await fetchImpl(API, {
-    headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'FreeIDE-Website' },
+    headers,
     redirect: 'error', signal: AbortSignal.timeout(20_000)
   });
   if (response.status !== 200) throw new Error(`Release API returned HTTP ${response.status}`);
@@ -33,7 +36,7 @@ export async function fetchRelease(fetchImpl = fetch) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const output = process.argv[2] ?? '.cache/release.json';
-    const data = await fetchRelease();
+    const data = await fetchRelease(fetch, process.env.GH_TOKEN ?? '');
     await mkdir(dirname(output), { recursive: true });
     await writeFile(output, data);
     console.log(`Validated stable release metadata saved to ${output}`);

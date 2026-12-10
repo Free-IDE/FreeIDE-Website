@@ -37,7 +37,7 @@ npm run build -- .cache/release.json .cache/current-site
 .github/workflows/pages.yml  # main push / 手动：测试、真实元数据构建、Pages 部署
 fixtures/release-v0.1.0.json  # 真实 API 的精简快照，供离线构建和测试
 scripts/release.mjs          # 元数据验证、规范 URL、平台识别、HTML 转义
-scripts/fetch-release.mjs    # 有界公共 Releases API 请求，无 token、无重定向
+scripts/fetch-release.mjs    # 有界公共 Releases API 请求，CI 可用只读 token，无重定向
 scripts/pages.mjs            # 五个语义化 HTML 页面的模板
 scripts/build.mjs            # 将模板与静态资源写入新输出目录
 static/assets/              # 本地 CSS 与 SVG 图标
