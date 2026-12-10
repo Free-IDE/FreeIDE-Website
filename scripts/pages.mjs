@@ -1,8 +1,10 @@
 import { SOURCE, SITE, describeAsset, escapeHtml as e } from './release.mjs';
+import { windowsVimPreview, validatePreview } from './preview.mjs';
+import { previewContent } from './preview-page.mjs';
 const catalog = 'https://free-ide.github.io/FreeIDE-Plugins/';
 const guide = `${SOURCE}/blob/main/examples/preview/README.md`;
 const example = 'https://github.com/Free-IDE/Plugin-Example';
-const links = [['', '概览'], ['downloads/', '下载'], ['docs/', '文档'], ['plugins/', '插件'], ['updates/', '更新']];
+const links = [['', '概览'], ['downloads/', '下载'], ['preview/', '预览版'], ['docs/', '文档'], ['plugins/', '插件'], ['updates/', '更新']];
 
 function shell(page, title, description, content) {
   const prefix = page ? '../' : './';
@@ -20,10 +22,11 @@ function downloads(release, group) {
   }).join('');
 }
 
-export function renderPages(release) {
+export function renderPages(release, preview = windowsVimPreview) {
+  preview = validatePreview(preview);
   const version = e(release.tag_name), releaseUrl = e(release.html_url), date = e(release.published_at.slice(0, 10));
   const checksum = e(release.assets.find(a => a.name === 'SHA256SUMS').browser_download_url);
-  const home = `<section class="hero"><div class="hero-copy"><a class="release-pill" href="downloads/"><span class="status-dot" aria-hidden="true"></span>稳定版 ${version} 已发布 <span aria-hidden="true">→</span></a><h1>让想法，<br>自由成为<span class="accent">代码。</span></h1><p class="lead">一个专注于代码与纯文本的开源编辑器。<br>整理文件、编辑源码，用插件拓展你的工作方式。</p><div class="actions"><a class="button primary" href="downloads/">下载 FreeIDE <span aria-hidden="true">↓</span></a><a class="button secondary" href="docs/">阅读文档 <span aria-hidden="true">→</span></a></div><p class="fine">Windows · macOS · Linux · Android · iOS<br>平台与签名限制请查看下载页。</p></div><figure class="editor-preview"><figcaption><span class="window-dots" aria-hidden="true">● ● ●</span><span>FreeIDE / hello.cpp</span><span class="preview-label">界面示意</span></figcaption><div class="editor-body"><div class="editor-sidebar" aria-hidden="true"><span class="sidebar-caption">工作区</span><span>⌄ hello-world</span><span class="selected">　 hello.cpp</span><span>　 README.md</span><span>　 notes.txt</span></div><div class="code-pane"><div class="editor-tab">hello.cpp</div><pre aria-label="C++ 示例代码"><code><span class="code-muted">// A little space for big ideas.</span>
+  const home = `<aside class="notice"><strong>Windows / Vim 0.1.1 修复预览</strong> · 配套应用与插件，尚未进行 Windows 真机手动验证。<a href="preview/">查看预览版下载与安装说明 →</a></aside><section class="hero"><div class="hero-copy"><a class="release-pill" href="downloads/"><span class="status-dot" aria-hidden="true"></span>稳定版 ${version} 已发布 <span aria-hidden="true">→</span></a><h1>让想法，<br>自由成为<span class="accent">代码。</span></h1><p class="lead">一个专注于代码与纯文本的开源编辑器。<br>整理文件、编辑源码，用插件拓展你的工作方式。</p><div class="actions"><a class="button primary" href="downloads/">下载 FreeIDE <span aria-hidden="true">↓</span></a><a class="button secondary" href="docs/">阅读文档 <span aria-hidden="true">→</span></a></div><p class="fine">Windows · macOS · Linux · Android · iOS<br>平台与签名限制请查看下载页。</p></div><figure class="editor-preview"><figcaption><span class="window-dots" aria-hidden="true">● ● ●</span><span>FreeIDE / hello.cpp</span><span class="preview-label">界面示意</span></figcaption><div class="editor-body"><div class="editor-sidebar" aria-hidden="true"><span class="sidebar-caption">工作区</span><span>⌄ hello-world</span><span class="selected">　 hello.cpp</span><span>　 README.md</span><span>　 notes.txt</span></div><div class="code-pane"><div class="editor-tab">hello.cpp</div><pre aria-label="C++ 示例代码"><code><span class="code-muted">// A little space for big ideas.</span>
 <span class="code-purple">#include</span> <span class="code-green">&lt;iostream&gt;</span>
 
 <span class="code-purple">int</span> <span class="code-blue">main</span>() {
@@ -38,6 +41,7 @@ export function renderPages(release) {
   const updates = `${heading('RELEASE NOTES', '每一步，都有记录。', '稳定版下载和完整变更以应用仓库的 GitHub Releases 为准。')}<article class="release-card"><div><span class="badge">稳定版</span><span class="fine">${date} UTC</span></div><h2>${e(release.name)}</h2><p>本次发布包含 ${release.assets.length} 个资源，涵盖应用安装包、插件 SDK 与 SHA256SUMS。平台、架构和签名限制见下载页。</p><div class="actions"><a class="button primary" href="../downloads/">下载 ${version} ↓</a><a href="${releaseUrl}">阅读官方发布说明 ↗</a></div></article><section class="section prose"><h2>更新前的准备</h2><ol><li>备份工作区与重要文档。</li><li>阅读版本说明，核对平台要求和插件兼容性。</li><li>下载新版本并核对 SHA256SUMS 后，按对应平台流程更新。</li></ol><p>本页由部署时获取的稳定版元数据生成，不在浏览器内请求 API。预发布版与草稿不会用作稳定版下载。新版本发布后，需要维护者重新运行 Pages 工作流，网站才会刷新。</p><p><a href="${SOURCE}/releases">浏览所有历史版本 ↗</a></p></section>`;
   return {
     'index.html': shell('', '自由，专注于代码', 'FreeIDE 开源代码与纯文本编辑器。获取真实稳定版下载，了解平台兼容性、文档与插件开发。', home),
+    'preview/index.html': shell('preview/', 'Windows / Vim 修复预览', 'FreeIDE 与 Vim 0.1.1 Windows x86_64 配套预览下载、SHA-256 与安装说明；尚未进行 Windows 真机手动验证。', previewContent(preview, release)),
     'downloads/index.html': shell('downloads/', '下载', '下载 FreeIDE 稳定版，核对平台、架构、签名状态和 SHA256 校验和。', downloadPage),
     'docs/index.html': shell('docs/', '文档与常见问题', 'FreeIDE 快速开始、平台兼容性、下载安全和常见问题。', docs),
     'plugins/index.html': shell('plugins/', '插件与开发', '浏览 FreeIDE 插件目录，获取原生插件 SDK 并从示例开始开发。', plugins),

@@ -38,14 +38,17 @@ npm run build -- .cache/release.json .cache/current-site
 fixtures/release-v0.1.0.json  # 真实 API 的精简快照，供离线构建和测试
 scripts/release.mjs          # 元数据验证、规范 URL、平台识别、HTML 转义
 scripts/fetch-release.mjs    # 有界公共 Releases API 请求，CI 可用只读 token，无重定向
-scripts/pages.mjs            # 五个语义化 HTML 页面的模板
+scripts/pages.mjs            # 六个语义化 HTML 页面的模板
+scripts/preview.mjs          # 独立预览清单的严格允许列表验证
+scripts/preview-page.mjs     # Windows / Vim 配套预览页
+previews/windows-vim.json    # 已审查的固定预览版本、URL、字节数与散列
 scripts/build.mjs            # 将模板与静态资源写入新输出目录
 static/assets/              # 本地 CSS 与 SVG 图标
 static/install.sh           # 安全失败的不可用说明脚本
 test/site.test.mjs           # Node 内置测试运行器
 ```
 
-构建后的 `dist/` 包含首页、`downloads/`、`docs/`、`plugins/`、`updates/`、`assets/`、`install.sh` 和 `.nojekyll`。生成目录被 Git 忽略。首页编辑器画面是明确标注的 HTML / CSS 示意，并非应用实机截图。
+构建后的 `dist/` 包含首页、`downloads/`、`preview/`、`docs/`、`plugins/`、`updates/`、`assets/`、`install.sh` 和 `.nojekyll`。生成目录被 Git 忽略。首页编辑器画面是明确标注的 HTML / CSS 示意，并非应用实机截图。
 
 ## 发布数据与安全约束
 
@@ -64,6 +67,16 @@ test/site.test.mjs           # Node 内置测试运行器
 `pages.yml` 仅在 main push 或 `workflow_dispatch` 运行，没有 schedule，也不由外部仓库事件自动触发。流程先运行同一套离线检查，再抓取、验证最新稳定版元数据，构建并上传 `dist/`。构建 job 只有 `contents: read`；单独部署 job 才有 `pages: write` / `id-token: write`，使用 `github-pages` 环境。元数据不会插值进入 shell 命令。发布新应用版本后，维护者需要手动重跑此工作流（或推送网站更新）以刷新下载清单。
 
 由维护者审查后，在此仓库 Settings → Pages 选择 **GitHub Actions**，确认默认分支为 `main`，然后首次运行部署。仓库必须发布为 `Free-IDE/FreeIDE-Website`；本地实施未提交、未推送、未部署。
+
+## Windows / Vim 配套预览
+
+`previews/windows-vim.json` 是随网站审查的独立预览清单，构建时生成静态 `/preview/` 页面；主导航和首页提示可发现该入口。应用与插件均为 0.1.1，原生编辑器契约为 3；下载分别固定为 `Free-IDE/FreeIDE` 与 `Free-IDE/Plugin-Vim` 的 `v0.1.1-preview.1` Release 资源。预览不会替换 `/releases/latest` 稳定版抓取、稳定下载或安装脚本默认行为；现有稳定快照仍为 v0.1.0。Pages 工作流无需额外请求预览 API，照常获取真实稳定版后生成全部六页。
+
+`scripts/preview.mjs` 对清单字段、通道、平台、版本、契约、验证标签、精确所有者 / 仓库 / 标签 / 文件名 / HTTPS URL 实行允许列表校验，并验证字节数和小写 SHA-256 格式；未知字段或非规范链接导致构建失败。它不将预发布纳入稳定版验证器。
+
+校验值由本机修复产物直接计算：应用源文件 `FreeIDE-0.1.1-Windows-x64-hotinstall-fix.zip` 为 6,055,748 字节，SHA-256 为 `21f00d163bc72e428da86c202fd8f30d5b8266ec2b67f72924b4de46b5f5fe9e`；发布时对应文件名为 `FreeIDE-0.1.1-windows-x86_64.zip`，仅改名、保持字节一致。插件 `vim-0.1.1-windows-x86_64.fpk` 为 92,402 字节，SHA-256 为 `1224989f46273961af25af1167770a7dba6800fd4540a1e4e764544f736a5a19`。离线 CI 检查已审查的这些值、链接、安装与验证标签、确定性渲染，以及所有本地链接和锚点；不联网下载二进制，也不假装重新校验远端文件。
+
+预览页明确说明 Windows 交叉构建与原生 Linux 自动化测试通过，**尚未进行 Windows 真机手动验证**。提供关闭旧进程、解压至新目录、配套安装 / 更新插件、首次安装预期免重启与更新可能待重启、底部 Vim 菜单启停和状态持久化说明，以及 Microsoft 官方运行库文档、双方 Release 和源码入口。网站不自动下载、安装或执行软件；发布者仍须确保两处公开预发布资源确实上传了这组相同字节。
 
 ## 安装脚本与签名仓库的后续接入
 
