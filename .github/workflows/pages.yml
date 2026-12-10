@@ -1,0 +1,43 @@
+name: Deploy project Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: Offline build verification
+        run: npm run build -- fixtures/release-v0.1.0.json .cache/offline-site
+      - name: Fetch and validate public stable release metadata
+        run: npm run fetch-release -- .cache/release.json
+      - name: Build from current stable release
+        run: npm run build -- .cache/release.json dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy project site
+        id: deployment
+        uses: actions/deploy-pages@v4

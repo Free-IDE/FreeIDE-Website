@@ -1,0 +1,88 @@
+{
+  "tag_name": "v0.1.0",
+  "name": "FreeIDE v0.1.0",
+  "html_url": "https://github.com/Free-IDE/FreeIDE/releases/tag/v0.1.0",
+  "published_at": "2026-12-09T14:42:21Z",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "FreeIDE-0.1.0-android-arm64.apk",
+      "size": 5662966,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-android-arm64.apk"
+    },
+    {
+      "name": "FreeIDE-0.1.0-ios-arm64-unsigned.ipa",
+      "size": 3623473,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-ios-arm64-unsigned.ipa"
+    },
+    {
+      "name": "FreeIDE-0.1.0-linux-amd64.deb",
+      "size": 6022188,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-linux-amd64.deb"
+    },
+    {
+      "name": "FreeIDE-0.1.0-linux-x86_64.AppImage",
+      "size": 6404600,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-linux-x86_64.AppImage"
+    },
+    {
+      "name": "FreeIDE-0.1.0-linux-x86_64.rpm",
+      "size": 5994209,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-linux-x86_64.rpm"
+    },
+    {
+      "name": "FreeIDE-0.1.0-linux-x86_64.tar.xz",
+      "size": 4132364,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-linux-x86_64.tar.xz"
+    },
+    {
+      "name": "FreeIDE-0.1.0-macos-arm64.dmg",
+      "size": 4177833,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-macos-arm64.dmg"
+    },
+    {
+      "name": "FreeIDE-0.1.0-macos-arm64.tar.xz",
+      "size": 2410080,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-macos-arm64.tar.xz"
+    },
+    {
+      "name": "FreeIDE-0.1.0-windows-x86_64-setup.exe",
+      "size": 8822401,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-windows-x86_64-setup.exe"
+    },
+    {
+      "name": "FreeIDE-0.1.0-windows-x86_64.zip",
+      "size": 5945800,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-0.1.0-windows-x86_64.zip"
+    },
+    {
+      "name": "FreeIDE-plugin-sdk-0.1.0-android-arm64.zip",
+      "size": 27651365,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-plugin-sdk-0.1.0-android-arm64.zip"
+    },
+    {
+      "name": "FreeIDE-plugin-sdk-0.1.0-windows-x86_64.zip",
+      "size": 51552,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/FreeIDE-plugin-sdk-0.1.0-windows-x86_64.zip"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 1214,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.0/SHA256SUMS"
+    }
+  ]
+}
