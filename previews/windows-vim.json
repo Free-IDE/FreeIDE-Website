@@ -3,29 +3,39 @@
   "channel": "preview",
   "platform": "windows-x86_64",
   "nativeEditorContract": 3,
+  "pluginKitCommit": "973979548154ceeb0459d168f1da944f171eadf5",
+  "packageFormat": "upstream-native-hpk",
   "validation": {
     "windowsCrossBuild": "passed",
-    "nativeLinuxAutomatedTests": "passed",
-    "windowsManualTest": "not-run"
+    "androidNativeBuild": "passed",
+    "nativeHostCtests": 5,
+    "vimEngineTests": 1,
+    "vimSettingsUiTests": 1,
+    "windowsManualTest": "not-run",
+    "androidApkDeviceTest": "not-run"
   },
   "app": {
-    "version": "0.1.1",
-    "tag": "v0.1.1-preview.1",
+    "version": "0.2.0",
+    "tag": "v0.2.0-preview.1",
     "source": "https://github.com/Free-IDE/FreeIDE",
-    "release": "https://github.com/Free-IDE/FreeIDE/releases/tag/v0.1.1-preview.1",
-    "filename": "FreeIDE-0.1.1-windows-x86_64.zip",
-    "url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.1.1-preview.1/FreeIDE-0.1.1-windows-x86_64.zip",
-    "size": 6055748,
-    "sha256": "21f00d163bc72e428da86c202fd8f30d5b8266ec2b67f72924b4de46b5f5fe9e"
+    "release": "https://github.com/Free-IDE/FreeIDE/releases/tag/v0.2.0-preview.1",
+    "filename": "FreeIDE-0.2.0-windows-x86_64.zip",
+    "url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.2.0-preview.1/FreeIDE-0.2.0-windows-x86_64.zip",
+    "size": 6246100,
+    "sha256": "85d450bec562070be6b0530d0ab04a65d69801453de5c6f11ff83d5ce252f014"
   },
   "plugin": {
-    "version": "0.1.1",
-    "tag": "v0.1.1-preview.1",
+    "version": "0.2.0",
+    "tag": "v0.2.0-preview.1",
     "source": "https://github.com/Free-IDE/Plugin-Vim",
-    "release": "https://github.com/Free-IDE/Plugin-Vim/releases/tag/v0.1.1-preview.1",
-    "filename": "vim-0.1.1-windows-x86_64.fpk",
-    "url": "https://github.com/Free-IDE/Plugin-Vim/releases/download/v0.1.1-preview.1/vim-0.1.1-windows-x86_64.fpk",
-    "size": 92402,
-    "sha256": "1224989f46273961af25af1167770a7dba6800fd4540a1e4e764544f736a5a19"
+    "release": "https://github.com/Free-IDE/Plugin-Vim/releases/tag/v0.2.0-preview.1",
+    "filename": "vim-0.2.0-windows-x86_64.hpk",
+    "url": "https://github.com/Free-IDE/Plugin-Vim/releases/download/v0.2.0-preview.1/vim-0.2.0-windows-x86_64.hpk",
+    "size": 91473,
+    "sha256": "3ce134b4bdcda3522806c8b636e43673a7eb25931c10c09e6b20f24ca996d052",
+    "licenses": {
+      "project": "https://github.com/Free-IDE/Plugin-Vim/releases/download/v0.2.0-preview.1/LICENSE",
+      "pluginKit": "https://github.com/Free-IDE/Plugin-Vim/releases/download/v0.2.0-preview.1/LICENSE-Lib-PluginKit.txt"
+    }
   }
 }
